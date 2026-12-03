@@ -1,8 +1,8 @@
 class Redumper < Formula
   desc "Low-level optical disc dumper for CD, DVD, HD DVD and Blu-ray"
   homepage "https://github.com/superg/redumper"
-  url "https://github.com/superg/redumper/archive/refs/tags/b777.tar.gz"
-  sha256 "6187248876065821b6e4a549931c1cb0d63ddbd5c0e724ccf5f6b64264947ea0"
+  url "https://github.com/superg/redumper/archive/refs/tags/b778.tar.gz"
+  sha256 "cf9aa9ff32eaac8c428b8398bfc3d44dfbe3f8e09cf7c13ab55a9608f143fbcc"
   license "GPL-3.0-only"
 
   # Upstream tags every CI build as `bNNN`; Homebrew parses the version as `NNN`.
@@ -13,8 +13,8 @@ class Redumper < Formula
   end
 
   bottle do
-    root_url "https://github.com/jmfontaine/homebrew-tap/releases/download/redumper-777"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "0d03f38c1a9c46c69de39dacb670a5ffbf0becd62ad2ddf5e49f8295cc87779e"
+    root_url "https://github.com/jmfontaine/homebrew-tap/releases/download/redumper-778"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "f8f9615b26e046e79ef56237785e3590b87fb8b2198e3f95ce8ca6fe8b8345ec"
   end
 
   # Upstream builds with LLVM 18: C++20 modules need clang-scan-deps, which Xcode
