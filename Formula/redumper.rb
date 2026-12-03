@@ -1,8 +1,8 @@
 class Redumper < Formula
   desc "Low-level optical disc dumper for CD, DVD, HD DVD and Blu-ray"
   homepage "https://github.com/superg/redumper"
-  url "https://github.com/superg/redumper/archive/refs/tags/b777.tar.gz"
-  sha256 "6187248876065821b6e4a549931c1cb0d63ddbd5c0e724ccf5f6b64264947ea0"
+  url "https://github.com/superg/redumper/archive/refs/tags/b778.tar.gz"
+  sha256 "cf9aa9ff32eaac8c428b8398bfc3d44dfbe3f8e09cf7c13ab55a9608f143fbcc"
   license "GPL-3.0-only"
 
   # Upstream tags every CI build as `bNNN`; Homebrew parses the version as `NNN`.
