@@ -28,7 +28,7 @@ brew "redumper"
 
 ## agent-discogs Notes
 
-- If your shell loads Homebrew completions, press Tab after `agent-discogs get ver` to complete `versions` in Bash, Zsh or Fish.
+- Bash 4.4 or later, Zsh and Fish support `agent-discogs` completion. If your shell loads Homebrew completions, press Tab after `agent-discogs get ver` to complete `versions`.
 - Installs the PyPI release into a virtualenv on `python@3.15`, the Python `homebrew/core` uses, with every Python dependency pinned as a `resource` block. Nothing bumps `depends_on "python@3.15"` automatically: update it when `homebrew/core` moves to a newer Python.
 - Building from source needs Rust (`rust`, build-only) for `pydantic-core`. Bottles do not.
 - The daily autobump opens a PR for the newest PyPI release once it is past Homebrew's one-day release cooldown (none while a bump PR is still open), and regenerates the `resource` blocks in the same PR.
