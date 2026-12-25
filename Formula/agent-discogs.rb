@@ -6,10 +6,11 @@ class AgentDiscogs < Formula
   url "https://files.pythonhosted.org/packages/3c/32/4e67496fcbf289e541ef740dec19c946f6ef141bd8d250779b1971df5950/agent_discogs-0.8.0.tar.gz"
   sha256 "277427a7ac9b816b7b46ce7f0a14273a6c060c6a861c9332dfd1b96782edac33"
   license "Apache-2.0"
+  revision 1
 
   bottle do
-    root_url "https://github.com/jmfontaine/homebrew-tap/releases/download/agent-discogs-0.8.0"
-    sha256 cellar: :any, arm64_tahoe: "08cbf94ca4340ba8197041ed2450e4b928b59b0558f54baab669cd45af3e6f97"
+    root_url "https://github.com/jmfontaine/homebrew-tap/releases/download/agent-discogs-0.8.0_1"
+    sha256 cellar: :any, arm64_tahoe: "175493b6a2054c70f8c5471e4c62597e4ecba009d00f46cd316757d03c337501"
   end
 
   depends_on "rust" => :build # for pydantic-core
@@ -87,10 +88,15 @@ class AgentDiscogs < Formula
 
   def install
     virtualenv_install_with_resources
+    generate_completions_from_executable bin/"agent-discogs", "completion"
   end
 
   test do
     assert_match "version #{version}", shell_output("#{bin}/agent-discogs --version")
+
+    assert_predicate bash_completion/"agent-discogs", :size?
+    assert_predicate zsh_completion/"_agent-discogs", :size?
+    assert_predicate fish_completion/"agent-discogs.fish", :size?
 
     skills = Pathname(shell_output("#{bin}/agent-discogs skills path").strip)
     assert_predicate skills, :directory?
