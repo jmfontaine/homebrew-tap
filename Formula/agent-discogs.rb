@@ -8,8 +8,8 @@ class AgentDiscogs < Formula
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/jmfontaine/homebrew-tap/releases/download/agent-discogs-0.7.0"
-    sha256 cellar: :any, arm64_tahoe: "6560d6512d8461e0f2ec919a8302652d1388355daa21b5cdcc6c1512001e79d4"
+    root_url "https://github.com/jmfontaine/homebrew-tap/releases/download/agent-discogs-0.8.0"
+    sha256 cellar: :any, arm64_tahoe: "08cbf94ca4340ba8197041ed2450e4b928b59b0558f54baab669cd45af3e6f97"
   end
 
   depends_on "rust" => :build # for pydantic-core
