@@ -6,6 +6,7 @@ class AgentDiscogs < Formula
   url "https://files.pythonhosted.org/packages/bc/34/c31af3ee4f2e31354e56e92601b077345b8ad5a437c51e0e5aec697a29bd/agent_discogs-0.7.0.tar.gz"
   sha256 "637d9100ba787031c1ec53c33858ac6c45afd2cffb079dafe9a6afcb6e9ce17e"
   license "Apache-2.0"
+  revision 1
 
   bottle do
     root_url "https://github.com/jmfontaine/homebrew-tap/releases/download/agent-discogs-0.7.0"
@@ -87,10 +88,15 @@ class AgentDiscogs < Formula
 
   def install
     virtualenv_install_with_resources
+    generate_completions_from_executable bin/"agent-discogs", "completion"
   end
 
   test do
     assert_match "version #{version}", shell_output("#{bin}/agent-discogs --version")
+
+    assert_predicate bash_completion/"agent-discogs", :size?
+    assert_predicate zsh_completion/"_agent-discogs", :size?
+    assert_predicate fish_completion/"agent-discogs.fish", :size?
 
     skills = Pathname(shell_output("#{bin}/agent-discogs skills path").strip)
     assert_predicate skills, :directory?
