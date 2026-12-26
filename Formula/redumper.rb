@@ -13,8 +13,8 @@ class Redumper < Formula
   end
 
   bottle do
-    root_url "https://github.com/jmfontaine/homebrew-tap/releases/download/redumper-781"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "74b9aa251c4c9255556c1903501f4729b08a75600fb10a5ff6a36dc04eed4ad8"
+    root_url "https://github.com/jmfontaine/homebrew-tap/releases/download/redumper-790"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "db0c30f7b913f7e3a2eba965a9f3172ac09f870a43f7f0e6d94a8fc67b5a13e1"
   end
 
   # Upstream builds with LLVM 18: C++20 modules need clang-scan-deps, which Xcode
