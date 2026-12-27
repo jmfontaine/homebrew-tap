@@ -3,10 +3,9 @@ class AgentDiscogs < Formula
 
   desc "Token-efficient Discogs CLI for AI agents"
   homepage "https://github.com/jmfontaine/agent-discogs"
-  url "https://files.pythonhosted.org/packages/3c/32/4e67496fcbf289e541ef740dec19c946f6ef141bd8d250779b1971df5950/agent_discogs-0.8.0.tar.gz"
-  sha256 "277427a7ac9b816b7b46ce7f0a14273a6c060c6a861c9332dfd1b96782edac33"
+  url "https://files.pythonhosted.org/packages/3e/83/3162d48e75ed7e9e272bad5575bbea59da3c9947fe2f7c069e38dc495e2a/agent_discogs-0.9.0.tar.gz"
+  sha256 "73491eb0a6ec69f8cbe2e2e808947026e6e6ab27659a7905df6d2650bfa23246"
   license "Apache-2.0"
-  revision 1
 
   bottle do
     root_url "https://github.com/jmfontaine/homebrew-tap/releases/download/agent-discogs-0.8.0_1"
