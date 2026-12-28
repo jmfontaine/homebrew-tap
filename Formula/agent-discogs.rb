@@ -3,13 +3,13 @@ class AgentDiscogs < Formula
 
   desc "Token-efficient Discogs CLI for AI agents"
   homepage "https://github.com/jmfontaine/agent-discogs"
-  url "https://files.pythonhosted.org/packages/3e/83/3162d48e75ed7e9e272bad5575bbea59da3c9947fe2f7c069e38dc495e2a/agent_discogs-0.9.0.tar.gz"
-  sha256 "73491eb0a6ec69f8cbe2e2e808947026e6e6ab27659a7905df6d2650bfa23246"
+  url "https://files.pythonhosted.org/packages/18/31/dfbcd56a2b7f9ae1dcc65a384ff7da0c6d6b0b3ca2c27d57c6387b26b1f6/agent_discogs-0.10.0.tar.gz"
+  sha256 "549c8f6cd6ce0dee6d343643216fe8f8fc3267ff956002128f4e161ab84542c6"
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/jmfontaine/homebrew-tap/releases/download/agent-discogs-0.9.0"
-    sha256 cellar: :any, arm64_tahoe: "77238578078aa6126a7f8178f10381abdc6506e38c3a110db0292557d0afae42"
+    root_url "https://github.com/jmfontaine/homebrew-tap/releases/download/agent-discogs-0.10.0"
+    sha256 cellar: :any, arm64_tahoe: "6909067ec4d0c035c6bfd16dbbcc597946863443a327e9c1451545533c831380"
   end
 
   depends_on "rust" => :build # for pydantic-core
