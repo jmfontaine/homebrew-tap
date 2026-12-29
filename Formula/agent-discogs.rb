@@ -3,8 +3,8 @@ class AgentDiscogs < Formula
 
   desc "Token-efficient Discogs CLI for AI agents"
   homepage "https://github.com/jmfontaine/agent-discogs"
-  url "https://files.pythonhosted.org/packages/18/31/dfbcd56a2b7f9ae1dcc65a384ff7da0c6d6b0b3ca2c27d57c6387b26b1f6/agent_discogs-0.10.0.tar.gz"
-  sha256 "549c8f6cd6ce0dee6d343643216fe8f8fc3267ff956002128f4e161ab84542c6"
+  url "https://files.pythonhosted.org/packages/c0/70/1d42dd8ce24a918abbfa614fbce3ee9babc6a7099c295d7625814a56192a/agent_discogs-0.11.0.tar.gz"
+  sha256 "851818ca0ac9d1a266fdb616e7ed0cec5e35207451247f3e97b15ec1dd8aa794"
   license "Apache-2.0"
 
   bottle do
@@ -16,8 +16,8 @@ class AgentDiscogs < Formula
   depends_on "python@3.15"
 
   resource "annotated-types" do
-    url "https://files.pythonhosted.org/packages/5f/56/a8120250d128bed162cd73c76d45f6ef9991f3e068f62a8ee060afa3104a/annotated_types-0.8.0.tar.gz"
-    sha256 "13b2beaad985e05e2d6407ee4c4f35590b11f8d693a258a561055cac8f64cab7"
+    url "https://files.pythonhosted.org/packages/e6/03/54b10bdbc876e04212438dcc5701ed3f5baa5c4ad0ab0af981ffb2479754/annotated_types-0.9.0.tar.gz"
+    sha256 "11f17b0eb9a5cfd57c449c85cc6e642cd0f741ed77b0f9edd66b90d1b693aeb4"
   end
 
   resource "anyio" do
@@ -31,8 +31,8 @@ class AgentDiscogs < Formula
   end
 
   resource "discogs-sdk" do
-    url "https://files.pythonhosted.org/packages/a2/6b/e2d10c241eb4f3a8c6c563b3b381f6ae989f99f79944a82e2cd265ee79c2/discogs_sdk-0.12.0.tar.gz"
-    sha256 "f4bc3af659df67233e25305b8e512782f2f6e66bfdb7802478d170ae42aaee44"
+    url "https://files.pythonhosted.org/packages/a9/94/9ebcc71330a2d368899f17c93b37b023bf15207f8b70837b1faeacb94caa/discogs_sdk-0.13.0.tar.gz"
+    sha256 "c19374f67521c362bd13bd24cc2cf1f35799c013fcd217d74f99aed791c6477d"
   end
 
   resource "h11" do
@@ -41,13 +41,13 @@ class AgentDiscogs < Formula
   end
 
   resource "httpcore2" do
-    url "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz"
-    sha256 "a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d"
+    url "https://files.pythonhosted.org/packages/da/9a/50587607177dc0b4e9dbbae00aa0d91d5a5cbbe6a8e3b1c07e83c6f63592/httpcore2-2.18.3.tar.gz"
+    sha256 "2858fe01d639a391f488c05ae5b25bf1dbda68a61ae334ec39eada14c47a16b4"
   end
 
   resource "httpx2" do
-    url "https://files.pythonhosted.org/packages/87/14/df83a1a4c537d28c33ad5aaa023e3bfb8d30ba362b11786c13e3424dcf82/httpx2-2.18.2.tar.gz"
-    sha256 "2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db"
+    url "https://files.pythonhosted.org/packages/a3/e2/f52fcca84fc1aa4d298ab59933cd1de05ec31554d13a6a1d16b1f232056b/httpx2-2.18.3.tar.gz"
+    sha256 "be9122026a4477fca06babfa5f6f328e8c65049b40b3bd8544cf2b9cf7d3c1a0"
   end
 
   resource "idna" do
