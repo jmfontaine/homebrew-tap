@@ -2,16 +2,27 @@
 name: brew bump
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - .github/workflows/autobump.yml
+  workflow_dispatch:
+    inputs:
+      formula:
+        description: Formula
+        type: choice
+        required: true
+        options:
+          - agent-discogs
+          - redumper
+      version:
+        description: Version (leave blank for the latest eligible release; omit the b for redumper)
+        type: string
+        required: false
   schedule:
     # Every day at 5:40 UTC
     - cron: 40 5 * * *
 
 permissions: {}
+
+# Keep scheduled and manual runs from opening competing bump PRs.
+concurrency: brew-bump
 
 defaults:
   run:
@@ -19,6 +30,7 @@ defaults:
 
 jobs:
   autobump:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     # Writes go through BUMP_GITHUB_TOKEN; PRs opened with GITHUB_TOKEN do not trigger tests.yml.
     permissions:
@@ -42,4 +54,20 @@ jobs:
           HOMEBREW_GIT_COMMITTER_NAME: ${{ steps.git_setup.outputs.name }}
           HOMEBREW_GIT_COMMITTER_EMAIL: ${{ steps.git_setup.outputs.email }}
           TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
-        run: brew bump --no-fork --open-pr --formulae --bump-synced --tap="$TAP_NAME"
+          FORMULA: ${{ inputs.formula }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]
+          then
+            brew bump --no-fork --open-pr --formulae --bump-synced --tap="$TAP_NAME"
+          elif [[ -z "$VERSION" ]]
+          then
+            brew bump --no-fork --open-pr --formulae "$TAP_NAME/$FORMULA"
+          elif [[ "$FORMULA" == agent-discogs && "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] ||
+               [[ "$FORMULA" == redumper && "$VERSION" =~ ^[1-9][0-9]*$ ]]
+          then
+            brew bump-formula-pr --no-fork --no-browse --version="$VERSION" "$TAP_NAME/$FORMULA"
+          else
+            echo "::error::Use a release version like 0.12.0 for agent-discogs or a build number like 793 for redumper."
+            exit 1
+          fi
