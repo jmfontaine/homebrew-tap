@@ -18,7 +18,7 @@ formula or a workflow.
 
 ```text
 Formula/                          # One .rb file per formula
-.github/workflows/autobump.yml    # Daily brew bump: opens a bump-<formula>-<version> PR
+.github/workflows/autobump.yml    # Daily or manual brew bump: opens a bump-<formula>-<version> PR
 .github/workflows/tests.yml       # brew test-bot, the bottles check and the `tests` summary
 .github/workflows/publish.yml     # brew pr-pull: bottles, attestation, bottle commit, merge
 .github/dependabot.yml            # Pins GitHub Actions by SHA

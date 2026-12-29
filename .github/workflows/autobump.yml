@@ -22,7 +22,9 @@ on:
 permissions: {}
 
 # Keep scheduled and manual runs from opening competing bump PRs.
-concurrency: brew-bump
+concurrency:
+  group: brew-bump
+  queue: max
 
 defaults:
   run:
