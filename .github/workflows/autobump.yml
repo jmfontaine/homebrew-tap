@@ -21,11 +21,6 @@ on:
 
 permissions: {}
 
-# Keep scheduled and manual runs from opening competing bump PRs.
-concurrency:
-  group: brew-bump
-  queue: max
-
 defaults:
   run:
     shell: bash -xeuo pipefail {0}
@@ -33,6 +28,7 @@ defaults:
 jobs:
   autobump:
     if: github.ref == 'refs/heads/main'
+    concurrency: brew-bump
     runs-on: ubuntu-latest
     # Writes go through BUMP_GITHUB_TOKEN; PRs opened with GITHUB_TOKEN do not trigger tests.yml.
     permissions:
